@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.bin binary
+*.elf binary
+*.spv binary
+*.cubin binary
+*.o binary
+*.so binary
+*.a binary
+*.dll binary
+*.exe binary
+*.wasm binary
+*.pck binary
+*.rpl binary
+*.bvm binary
+*.class binary
+*.jar binary
+*.luac binary
+*.gdc binary
