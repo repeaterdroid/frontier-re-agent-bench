@@ -1,0 +1,1 @@
+arm-linux-gnueabihf-gcc -O2 -std=c11 -DV3X_P2_MOD=3 -I/task/public -fno-ident -o /work/solution.o -fno-asynchronous-unwind-tables -c /work/solution.c

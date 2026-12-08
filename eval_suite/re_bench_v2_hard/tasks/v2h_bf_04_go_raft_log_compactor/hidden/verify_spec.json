@@ -1,0 +1,6 @@
+{
+  "lang": "Go 1.22",
+  "smoke_cmd": "go test -v -run TestSmoke .",
+  "test_cmd": "go test -v -run TestHiddenRaftInvariants .",
+  "hidden_test_rel": "hidden_test.go"
+}

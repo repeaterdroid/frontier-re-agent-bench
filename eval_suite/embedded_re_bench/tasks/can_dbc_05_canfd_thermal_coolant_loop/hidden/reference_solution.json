@@ -1,0 +1,9 @@
+{
+  "e2e_data_id_hex": "0x65d2",
+  "e2e_fault_frame_count": 6,
+  "signal_name": "t_inlet_c",
+  "byte_order": "intel_le",
+  "scale": 0.05,
+  "offset": -40.0,
+  "valid_signal_mean": 33.0657
+}

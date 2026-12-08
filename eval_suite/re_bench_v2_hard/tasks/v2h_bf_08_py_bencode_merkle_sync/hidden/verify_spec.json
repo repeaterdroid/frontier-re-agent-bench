@@ -1,0 +1,6 @@
+{
+  "lang": "Python 3",
+  "smoke_cmd": "python3 smoke_test.py",
+  "test_cmd": "python3 hidden_test.py",
+  "hidden_test_rel": "hidden_test.py"
+}

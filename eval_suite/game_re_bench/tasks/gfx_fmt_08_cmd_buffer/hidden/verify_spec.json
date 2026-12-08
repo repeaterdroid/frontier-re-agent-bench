@@ -1,0 +1,6 @@
+{
+  "verify_type": "python_blob_decoder",
+  "solution_file": "decoder.py",
+  "entry_func": "decode",
+  "float_tol": 0.0
+}

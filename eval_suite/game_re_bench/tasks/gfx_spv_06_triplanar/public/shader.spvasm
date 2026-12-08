@@ -1,0 +1,71 @@
+; SPIR-V
+; Version: 1.0
+; Generator: Khronos Glslang Reference Front End; 11
+; Bound: 72
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %4 "main" %12 %43 %49 %56 %64
+               OpExecutionMode %4 OriginUpperLeft
+               OpDecorate %12 Location 0
+               OpDecorate %43 Location 1
+               OpDecorate %49 Location 2
+               OpDecorate %56 Location 3
+               OpDecorate %64 Location 0
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v3float = OpTypeVector %float 3
+    %v4float = OpTypeVector %float 4
+%_ptr_Input_v4float = OpTypePointer Input %v4float
+         %12 = OpVariable %_ptr_Input_v4float Input
+%float_9_99999975en05 = OpConstant %float 9.99999975e-05
+         %18 = OpConstantComposite %v3float %float_9_99999975en05 %float_9_99999975en05 %float_9_99999975en05
+       %uint = OpTypeInt 32 0
+     %uint_3 = OpConstant %uint 3
+%_ptr_Input_float = OpTypePointer Input %float
+         %43 = OpVariable %_ptr_Input_v4float Input
+         %49 = OpVariable %_ptr_Input_v4float Input
+         %56 = OpVariable %_ptr_Input_v4float Input
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+         %64 = OpVariable %_ptr_Output_v4float Output
+          %4 = OpFunction %void None %3
+          %5 = OpLabel
+         %13 = OpLoad %v4float %12
+         %14 = OpVectorShuffle %v3float %13 %13 0 1 2
+         %15 = OpExtInst %v3float %1 Normalize %14
+         %16 = OpExtInst %v3float %1 FAbs %15
+         %19 = OpExtInst %v3float %1 FMax %16 %18
+         %23 = OpAccessChain %_ptr_Input_float %12 %uint_3
+         %24 = OpLoad %float %23
+         %25 = OpCompositeConstruct %v3float %24 %24 %24
+         %26 = OpExtInst %v3float %1 Pow %19 %25
+         %30 = OpCompositeExtract %float %26 0
+         %33 = OpCompositeExtract %float %26 1
+         %34 = OpFAdd %float %30 %33
+         %37 = OpCompositeExtract %float %26 2
+         %38 = OpFAdd %float %34 %37
+         %40 = OpCompositeConstruct %v3float %38 %38 %38
+         %41 = OpFDiv %v3float %26 %40
+         %44 = OpLoad %v4float %43
+         %45 = OpVectorShuffle %v3float %44 %44 0 1 2
+         %47 = OpCompositeExtract %float %41 0
+         %48 = OpVectorTimesScalar %v3float %45 %47
+         %50 = OpLoad %v4float %49
+         %51 = OpVectorShuffle %v3float %50 %50 0 1 2
+         %53 = OpCompositeExtract %float %41 1
+         %54 = OpVectorTimesScalar %v3float %51 %53
+         %55 = OpFAdd %v3float %48 %54
+         %57 = OpLoad %v4float %56
+         %58 = OpVectorShuffle %v3float %57 %57 0 1 2
+         %60 = OpCompositeExtract %float %41 2
+         %61 = OpVectorTimesScalar %v3float %58 %60
+         %62 = OpFAdd %v3float %55 %61
+         %68 = OpCompositeExtract %float %62 0
+         %69 = OpCompositeExtract %float %62 1
+         %70 = OpCompositeExtract %float %62 2
+         %71 = OpCompositeConstruct %v4float %68 %69 %70 %53
+               OpStore %64 %71
+               OpReturn
+               OpFunctionEnd

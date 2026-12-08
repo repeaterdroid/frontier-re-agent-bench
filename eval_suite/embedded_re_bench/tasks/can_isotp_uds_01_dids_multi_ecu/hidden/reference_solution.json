@@ -1,0 +1,7 @@
+{
+  "vin": "WVWZZZ3CZPE049281",
+  "ecm_sw_version": "ECM_APP_V4.12.8_RC2",
+  "tcu_cal_id": "TCU_GEAR_MAP_9842A",
+  "rejected_did_hex": "0xf199",
+  "nrc_hex": "0x31"
+}

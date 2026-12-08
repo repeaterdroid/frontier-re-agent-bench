@@ -1,0 +1,7 @@
+{
+  "verify_type": "python_blob_decoder",
+  "input_mode": "text",
+  "solution_file": "solution.py",
+  "entry_func": "decode_i2c_csv",
+  "float_tol": 0.0
+}

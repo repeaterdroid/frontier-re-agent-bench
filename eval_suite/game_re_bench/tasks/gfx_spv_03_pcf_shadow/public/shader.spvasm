@@ -1,0 +1,66 @@
+; SPIR-V
+; Version: 1.0
+; Generator: Khronos Glslang Reference Front End; 11
+; Bound: 71
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %4 "main" %13 %35 %65
+               OpExecutionMode %4 OriginUpperLeft
+               OpDecorate %13 Location 1
+               OpDecorate %35 Location 0
+               OpDecorate %65 Location 0
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+      %float = OpTypeFloat 32
+%float_0_00400000019 = OpConstant %float 0.00400000019
+    %float_1 = OpConstant %float 1
+    %v4float = OpTypeVector %float 4
+%_ptr_Input_v4float = OpTypePointer Input %v4float
+         %13 = OpVariable %_ptr_Input_v4float Input
+       %uint = OpTypeInt 32 0
+     %uint_1 = OpConstant %uint 1
+%_ptr_Input_float = OpTypePointer Input %float
+    %float_0 = OpConstant %float 0
+%float_0_000500000024 = OpConstant %float 0.000500000024
+     %uint_0 = OpConstant %uint 0
+         %35 = OpVariable %_ptr_Input_v4float Input
+%float_0_349999994 = OpConstant %float 0.349999994
+ %float_0_25 = OpConstant %float 0.25
+%float_0_150000006 = OpConstant %float 0.150000006
+         %43 = OpConstantComposite %v4float %float_0_349999994 %float_0_25 %float_0_25 %float_0_150000006
+     %uint_3 = OpConstant %uint 3
+     %uint_2 = OpConstant %uint 2
+%float_0_00100000005 = OpConstant %float 0.00100000005
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+         %65 = OpVariable %_ptr_Output_v4float Output
+          %4 = OpFunction %void None %3
+          %5 = OpLabel
+         %17 = OpAccessChain %_ptr_Input_float %13 %uint_1
+         %18 = OpLoad %float %17
+         %20 = OpExtInst %float %1 FClamp %18 %float_0 %float_1
+         %21 = OpFSub %float %float_1 %20
+         %22 = OpFMul %float %float_0_00400000019 %21
+         %24 = OpExtInst %float %1 FMax %22 %float_0_000500000024
+         %27 = OpAccessChain %_ptr_Input_float %13 %uint_0
+         %28 = OpLoad %float %27
+         %30 = OpFSub %float %28 %24
+         %34 = OpCompositeConstruct %v4float %30 %30 %30 %30
+         %36 = OpLoad %v4float %35
+         %37 = OpExtInst %v4float %1 Step %34 %36
+         %44 = OpDot %float %37 %43
+         %47 = OpAccessChain %_ptr_Input_float %13 %uint_3
+         %48 = OpLoad %float %47
+         %50 = OpAccessChain %_ptr_Input_float %13 %uint_2
+         %51 = OpLoad %float %50
+         %52 = OpFSub %float %48 %51
+         %55 = OpFMul %float %48 %float_0_25
+         %57 = OpExtInst %float %1 FMax %55 %float_0_00100000005
+         %58 = OpFDiv %float %52 %57
+         %59 = OpExtInst %float %1 FClamp %58 %float_0 %float_1
+         %63 = OpExtInst %float %1 FMix %float_1 %44 %59
+         %70 = OpCompositeConstruct %v4float %63 %44 %24 %59
+               OpStore %65 %70
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,1 @@
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O2 -fno-ident -c /work/solution.c -I/task/public -o /work/solution.o

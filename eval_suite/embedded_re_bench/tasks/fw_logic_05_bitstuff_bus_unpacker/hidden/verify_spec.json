@@ -1,0 +1,6 @@
+{
+  "verify_type": "python_oracle_vectors",
+  "solution_file": "solution.py",
+  "entry_func": "decode_bus_bitstream",
+  "float_tol": 0.0
+}

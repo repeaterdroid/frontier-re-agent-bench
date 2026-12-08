@@ -1,0 +1,11 @@
+[
+  {
+    "message_name": "ObcStatusMsg",
+    "signal_names_in_pack_arg_order": [
+      "GridVoltV",
+      "GridCurrA",
+      "HvOutVoltV",
+      "PfcStageTempC"
+    ]
+  }
+]

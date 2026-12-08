@@ -1,0 +1,5 @@
+{
+  "verify_type": "exact_json",
+  "solution_file": "solution.json",
+  "float_tol": 0.0001
+}

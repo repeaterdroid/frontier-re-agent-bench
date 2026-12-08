@@ -1,0 +1,82 @@
+; SPIR-V
+; Version: 1.0
+; Generator: Khronos Glslang Reference Front End; 11
+; Bound: 99
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %4 "main" %12 %18 %90
+               OpExecutionMode %4 OriginUpperLeft
+               OpDecorate %12 Location 0
+               OpDecorate %18 Location 1
+               OpDecorate %90 Location 0
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v3float = OpTypeVector %float 3
+    %v4float = OpTypeVector %float 4
+%_ptr_Input_v4float = OpTypePointer Input %v4float
+         %12 = OpVariable %_ptr_Input_v4float Input
+    %float_0 = OpConstant %float 0
+         %16 = OpConstantComposite %v3float %float_0 %float_0 %float_0
+         %18 = OpVariable %_ptr_Input_v4float Input
+       %uint = OpTypeInt 32 0
+     %uint_1 = OpConstant %uint 1
+%_ptr_Input_float = OpTypePointer Input %float
+     %uint_0 = OpConstant %uint 0
+%float_9_99999975en05 = OpConstant %float 9.99999975e-05
+     %uint_3 = OpConstant %uint 3
+    %float_2 = OpConstant %float 2
+    %float_4 = OpConstant %float 4
+%float_9_99999975en06 = OpConstant %float 9.99999975e-06
+    %float_1 = OpConstant %float 1
+%float_0_212599993 = OpConstant %float 0.212599993
+%float_0_715200007 = OpConstant %float 0.715200007
+%float_0_0722000003 = OpConstant %float 0.0722000003
+         %85 = OpConstantComposite %v3float %float_0_212599993 %float_0_715200007 %float_0_0722000003
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+         %90 = OpVariable %_ptr_Output_v4float Output
+          %4 = OpFunction %void None %3
+          %5 = OpLabel
+         %13 = OpLoad %v4float %12
+         %14 = OpVectorShuffle %v3float %13 %13 0 1 2
+         %17 = OpExtInst %v3float %1 FMax %14 %16
+         %22 = OpAccessChain %_ptr_Input_float %18 %uint_1
+         %23 = OpLoad %float %22
+         %24 = OpCompositeConstruct %v3float %23 %23 %23
+         %25 = OpExtInst %v3float %1 FMin %17 %24
+         %30 = OpCompositeExtract %float %25 0
+         %32 = OpCompositeExtract %float %25 1
+         %35 = OpCompositeExtract %float %25 2
+         %36 = OpExtInst %float %1 FMax %32 %35
+         %37 = OpExtInst %float %1 FMax %30 %36
+         %39 = OpAccessChain %_ptr_Input_float %18 %uint_0
+         %40 = OpLoad %float %39
+         %42 = OpExtInst %float %1 FMax %40 %float_9_99999975en05
+         %46 = OpAccessChain %_ptr_Input_float %12 %uint_3
+         %47 = OpLoad %float %46
+         %48 = OpFSub %float %37 %47
+         %50 = OpFAdd %float %48 %42
+         %53 = OpFMul %float %float_2 %42
+         %54 = OpExtInst %float %1 FClamp %50 %float_0 %53
+         %57 = OpFMul %float %54 %54
+         %60 = OpFMul %float %float_4 %42
+         %62 = OpFAdd %float %60 %float_9_99999975en06
+         %63 = OpFDiv %float %57 %62
+         %70 = OpExtInst %float %1 FMax %63 %48
+         %72 = OpExtInst %float %1 FMax %37 %float_9_99999975en06
+         %73 = OpFDiv %float %70 %72
+         %77 = OpExtInst %float %1 FMax %73 %float_0
+         %78 = OpVectorTimesScalar %v3float %25 %77
+         %86 = OpDot %float %78 %85
+         %87 = OpFAdd %float %float_1 %86
+         %88 = OpFDiv %float %float_1 %87
+         %93 = OpVectorTimesScalar %v3float %78 %88
+         %95 = OpCompositeExtract %float %93 0
+         %96 = OpCompositeExtract %float %93 1
+         %97 = OpCompositeExtract %float %93 2
+         %98 = OpCompositeConstruct %v4float %95 %96 %97 %88
+               OpStore %90 %98
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,5 @@
+{
+  "verify_type": "exact_json",
+  "solution_file": "diag_session.json",
+  "float_tol": 0.001
+}

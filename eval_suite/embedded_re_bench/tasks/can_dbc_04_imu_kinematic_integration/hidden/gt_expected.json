@@ -1,0 +1,9 @@
+{
+  "e2e_data_id_hex": "0x19b8",
+  "e2e_fault_frame_count": 6,
+  "signal_name": "accel_mps2",
+  "byte_order": "intel_le",
+  "scale": 0.005,
+  "offset": 0.0,
+  "valid_signal_mean": 0.1949
+}

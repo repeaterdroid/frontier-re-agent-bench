@@ -1,0 +1,6 @@
+[configuration]
+entry_symbol = "aurora_sync_ext_init"
+compatibility_minimum = "4.2"
+
+[libraries]
+linux.release.x86_64 = "res://bin/libgameext.so"

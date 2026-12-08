@@ -1,0 +1,9 @@
+{
+  "e2e_data_id_hex": "0x2a71",
+  "e2e_fault_frame_count": 5,
+  "signal_name": "pack_voltage_v",
+  "byte_order": "motorola_be",
+  "scale": 0.01,
+  "offset": 0.0,
+  "valid_signal_mean": 90.2339
+}

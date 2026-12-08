@@ -1,0 +1,13 @@
+{
+  "e_machine": 62,
+  "reloc_count": 1,
+  "relocs": [
+    {
+      "offset": 1069,
+      "type": 4,
+      "width": 4,
+      "kind": "bytes",
+      "section": ".text"
+    }
+  ]
+}

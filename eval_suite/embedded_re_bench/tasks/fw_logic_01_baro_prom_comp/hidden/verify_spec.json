@@ -1,0 +1,6 @@
+{
+  "verify_type": "python_oracle_vectors",
+  "solution_file": "solution.py",
+  "entry_func": "compensate_baro",
+  "float_tol": 0.0
+}

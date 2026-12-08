@@ -1,0 +1,14 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ECU_MAIN
+
+BO_ 792 ObcStatusMsg: 8 ECU_MAIN
+ SG_ GridVoltV : 0|16@1+ (0.1,0.0) [-100000|100000] "" Vector__XXX
+ SG_ GridCurrA : 16|16@1+ (0.02,-50.0) [-100000|100000] "" Vector__XXX
+ SG_ HvOutVoltV : 39|16@0+ (0.2,150.0) [-100000|100000] "" Vector__XXX
+ SG_ PfcStageTempC : 55|8@0+ (0.5,-20.0) [-100000|100000] "" Vector__XXX
+

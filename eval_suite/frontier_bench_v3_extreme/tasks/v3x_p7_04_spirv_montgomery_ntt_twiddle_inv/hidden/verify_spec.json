@@ -1,0 +1,4 @@
+{
+  "entry_func": "solve_challenge",
+  "max_runtime_s": 15.0
+}

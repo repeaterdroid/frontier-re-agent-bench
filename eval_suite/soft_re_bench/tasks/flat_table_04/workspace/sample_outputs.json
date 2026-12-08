@@ -1,0 +1,12 @@
+{
+  "sample_0.fb": {
+    "entity_id": 1911369080,
+    "weighted_score": 523209,
+    "checksum": 1206902776
+  },
+  "sample_1.fb": {
+    "entity_id": 23294959,
+    "weighted_score": -1854632,
+    "checksum": 2329096637
+  }
+}

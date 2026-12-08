@@ -1,0 +1,8 @@
+{
+  "pid_parity_errors": 2,
+  "checksum_errors": 3,
+  "final_flap_pct": 30.2,
+  "final_blower_rpm": 2115,
+  "slave_nad_hex": "0x09",
+  "slave_serial": "LINSN842"
+}
