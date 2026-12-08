@@ -35,6 +35,7 @@ func (b *RelayBroker) ValidateAndAdvanceSinkFence(partition int, fenceToken uint
 	if fenceToken == 0 {
 		return false
 	}
+	
 	b.MaxSinkFenceSeen[partition] = fenceToken
 	return true
 }

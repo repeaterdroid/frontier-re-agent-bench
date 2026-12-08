@@ -3,7 +3,6 @@ from __future__ import annotations
 import numpy as np
 from .tensor import Tensor
 
-
 def _topo_sort(root: Tensor, stop_ids: set[int] | None = None) -> list[Tensor]:
     visited: set[int] = set()
     order: list[Tensor] = []
@@ -21,7 +20,6 @@ def _topo_sort(root: Tensor, stop_ids: set[int] | None = None) -> list[Tensor]:
 
     dfs(root)
     return order
-
 
 def grad(
     output: Tensor,
@@ -61,7 +59,6 @@ def grad(
             g = Tensor(np.zeros_like(inp.data), requires_grad=False)
         out_list.append(g)
     return out_list
-
 
 def backward(output: Tensor, create_graph: bool = False) -> None:
     order = _topo_sort(output)

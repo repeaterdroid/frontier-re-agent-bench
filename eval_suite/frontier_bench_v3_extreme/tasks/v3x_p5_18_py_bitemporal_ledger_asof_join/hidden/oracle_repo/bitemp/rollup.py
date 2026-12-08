@@ -2,7 +2,6 @@
 from __future__ import annotations
 from .retro_amend import BitemporalLedger
 
-
 def time_weighted_rollup(
     ledger: BitemporalLedger,
     entity_id: str,

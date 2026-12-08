@@ -74,6 +74,7 @@ impl ReplicaDoc {
 
                 let mut ins_pos = anchor_pos + 1;
                 let _ = BTreeSet::<OpId>::new();
+                
                 while ins_pos < self.nodes.len()
                     && self.nodes[ins_pos].after == *after
                     && self.nodes[ins_pos].id < *id

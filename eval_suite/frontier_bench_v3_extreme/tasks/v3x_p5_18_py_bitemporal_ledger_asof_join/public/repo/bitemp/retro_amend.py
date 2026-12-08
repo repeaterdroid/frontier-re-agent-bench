@@ -3,7 +3,6 @@ from __future__ import annotations
 from .types import BitemporalRow
 from .telemetry import BitempHistogram, BitempStateAudit
 
-
 class BitemporalLedger:
     def __init__(self) -> None:
         self.rows: list[BitemporalRow] = []

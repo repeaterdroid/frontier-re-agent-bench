@@ -1,0 +1,2 @@
+# Task: v3x_p7_04_sm80_exact_cubin_decomp_d
+nvcc -arch=sm_80 -O3 -Xptxas -O3 -std=c++17 --cubin /work/solution.cu -o /work/cand.cubin

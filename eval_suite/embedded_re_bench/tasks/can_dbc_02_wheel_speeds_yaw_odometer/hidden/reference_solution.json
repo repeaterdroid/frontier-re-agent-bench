@@ -1,9 +1,0 @@
-{
-  "e2e_data_id_hex": "0x4e19",
-  "e2e_fault_frame_count": 6,
-  "signal_name": "yaw_rate_dps",
-  "byte_order": "intel_le",
-  "scale": 0.02,
-  "offset": 0.0,
-  "valid_signal_mean": -2.9636
-}

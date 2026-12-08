@@ -3,7 +3,6 @@ from __future__ import annotations
 from .types import EventFact
 from .retro_amend import BitemporalLedger
 
-
 def temporal_asof_join(
     ledger: BitemporalLedger,
     events: list[EventFact],

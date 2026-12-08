@@ -1,5 +1,0 @@
-{
-  "verify_type": "exact_json",
-  "solution_file": "sram_telemetry.json",
-  "float_tol": 0.001
-}

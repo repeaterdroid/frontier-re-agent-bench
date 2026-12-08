@@ -12,6 +12,7 @@ func DigestBytes(s string) string {
 
 func ComputeMapMerkle(m map[string]string) string {
 	h := sha256.New()
+	
 	for k, v := range m {
 		h.Write([]byte(k))
 		h.Write([]byte(v))

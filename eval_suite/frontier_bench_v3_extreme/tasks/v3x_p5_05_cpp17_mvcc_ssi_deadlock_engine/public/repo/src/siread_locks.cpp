@@ -15,6 +15,7 @@ static void add_rw_edge(MvccEngine& eng, uint64_t from_reader, uint64_t to_write
 
 void MvccEngine::record_siread_and_check_rw_on_read(uint64_t reader_tx, int32_t key) {
     siread_locks_[key].insert(reader_tx);
+    
 }
 
 void MvccEngine::record_rw_conflicts_on_write(uint64_t writer_tx, int32_t key) {

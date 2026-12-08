@@ -7,6 +7,7 @@ impl<'a> ParserState<'a> {
 
         // 1. Detect active left-recursion on lr_stack BEFORE consulting memo!
         if let Some(_idx) = self.lr_stack.iter().rposition(|&(r, p)| r == rule && p == pos) {
+            
             self.heads.entry(pos).or_insert_with(|| (rule, BTreeSet::new(), BTreeSet::new()));
             return None;
         }

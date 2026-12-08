@@ -10,6 +10,7 @@ bool MvccEngine::is_version_visible(const Txn& reader, const Version& ver) const
 
     bool created_visible = false;
     if (ver.xmin == reader.id) {
+        
         return true;
     } else if (xmin_it->second.status == TxStatus::COMMITTED &&
                reader.snap_committed.count(ver.xmin) > 0) {
@@ -22,6 +23,7 @@ bool MvccEngine::is_version_visible(const Txn& reader, const Version& ver) const
 
     auto xmax_it = txns_.find(ver.xmax);
     if (xmax_it == txns_.end()) return true;
+    
     if (xmax_it->second.status == TxStatus::COMMITTED) {
         return false;
     }

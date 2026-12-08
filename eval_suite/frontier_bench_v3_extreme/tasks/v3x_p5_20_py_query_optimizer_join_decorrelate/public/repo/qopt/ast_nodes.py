@@ -3,21 +3,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-
 class Expr:
     pass
-
 
 @dataclass(frozen=True)
 class Col(Expr):
     table: str
     name: str
 
-
 @dataclass(frozen=True)
 class Const(Expr):
     val: Any
-
 
 @dataclass(frozen=True)
 class BinOp(Expr):
@@ -25,18 +21,15 @@ class BinOp(Expr):
     left: Expr
     right: Expr
 
-
 @dataclass(frozen=True)
 class IsNull(Expr):
     expr: Expr
     negated: bool = False  # True => IS NOT NULL
 
-
 @dataclass(frozen=True)
 class Coalesce(Expr):
     first: Expr
     fallback: Expr
-
 
 @dataclass(frozen=True)
 class NotInSubquery(Expr):
@@ -44,7 +37,6 @@ class NotInSubquery(Expr):
     sub_table: str
     sub_col: str
     sub_filter: Expr | None = None
-
 
 @dataclass
 class CorrelatedAggQuery:

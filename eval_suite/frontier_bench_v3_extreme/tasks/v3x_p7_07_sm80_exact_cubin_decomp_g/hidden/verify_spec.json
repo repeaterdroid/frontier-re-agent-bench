@@ -1,0 +1,4 @@
+{
+  "compile_cmd": "nvcc -arch=sm_80 -O3 -Xptxas -O3 -std=c++17 --cubin /work/solution.cu -o /work/cand.cubin",
+  "word_count": 32
+}

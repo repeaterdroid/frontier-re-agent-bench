@@ -85,6 +85,7 @@ void gc_collect_major(GcHeap* h) {
         }
     }
 
+    
 
     gc_rebuild_cards_from_oldgen(h);
     h->major_collections += 1;

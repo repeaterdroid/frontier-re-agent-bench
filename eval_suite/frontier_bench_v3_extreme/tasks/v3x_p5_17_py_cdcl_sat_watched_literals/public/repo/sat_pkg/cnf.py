@@ -2,7 +2,6 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
 
-
 @dataclass
 class Clause:
     cid: int
@@ -10,7 +9,6 @@ class Clause:
     learned: bool = False
     lbd: int = 1
     activity: float = 0.0
-
 
 @dataclass
 class CnfFormula:

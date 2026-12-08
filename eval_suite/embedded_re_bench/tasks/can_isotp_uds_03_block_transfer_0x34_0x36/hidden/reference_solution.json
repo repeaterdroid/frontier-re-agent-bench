@@ -1,7 +1,0 @@
-{
-  "download_addr_hex": "0x00084000",
-  "download_size": 180,
-  "accepted_blocks": 4,
-  "rejected_attempts": 1,
-  "payload_sha256": "2ba882aa2d94d9bd77a3ce9cf894f0d2dc23f6d2417491306105da13c33c4aae"
-}

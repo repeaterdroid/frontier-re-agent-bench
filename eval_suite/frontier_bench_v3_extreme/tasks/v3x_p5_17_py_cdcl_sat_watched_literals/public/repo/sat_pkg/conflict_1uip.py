@@ -2,7 +2,6 @@
 from __future__ import annotations
 from .cnf import Clause
 
-
 def analyze_1uip_conflict(
     conflict_cid: int,
     clauses: dict[int, Clause],

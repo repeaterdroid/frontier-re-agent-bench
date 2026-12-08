@@ -7,7 +7,6 @@ from .pushdown import plan_filter_pushdown
 from .unnest import compute_decorrelated_agg_map
 from .telemetry import QoptHistogram, QoptStateAudit
 
-
 @dataclass
 class QueryCatalog:
     tables: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
@@ -17,7 +16,6 @@ class QueryCatalog:
         self.schemas[name] = list(cols)
         self.tables[name] = [dict(r) for r in rows]
 
-
 def _and_3vl(a: bool | None, b: bool | None) -> bool | None:
     if a is False or b is False:
         return False
@@ -25,14 +23,12 @@ def _and_3vl(a: bool | None, b: bool | None) -> bool | None:
         return True
     return None
 
-
 def _or_3vl(a: bool | None, b: bool | None) -> bool | None:
     if a is True or b is True:
         return True
     if a is False and b is False:
         return False
     return None
-
 
 def eval_expr_3vl(expr: Expr, ctx: dict[str, dict[str, Any]], catalog: QueryCatalog) -> Any:
     if isinstance(expr, Const):
@@ -77,12 +73,10 @@ def eval_expr_3vl(expr: Expr, ctx: dict[str, dict[str, Any]], catalog: QueryCata
         return pv not in sub_vals
     raise TypeError(f"Unsupported expr: {expr!r}")
 
-
 def eval_where_bool(expr: Expr | None, ctx: dict[str, dict[str, Any]], catalog: QueryCatalog) -> bool:
     if expr is None:
         return True
     return eval_expr_3vl(expr, ctx, catalog) is True
-
 
 def execute_optimized_query(catalog: QueryCatalog, q: CorrelatedAggQuery) -> list[tuple[Any, ...]]:
     hist = QoptHistogram()

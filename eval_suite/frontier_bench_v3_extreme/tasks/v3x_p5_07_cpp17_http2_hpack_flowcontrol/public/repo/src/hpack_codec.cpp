@@ -125,6 +125,7 @@ bool HpackCodec::decode_block(
             table_.insert(name, val);
             out_headers.push_back({name, val});
         } else if ((b & 0xE0U) == 0x20U) {
+            
             std::size_t sz = 0;
             if (!read_uvar(wire, pos, 5, sz)) return false;
             (void)protocol_max_table_size;

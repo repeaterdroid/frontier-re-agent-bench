@@ -31,6 +31,7 @@ impl<'a> ParserState<'a> {
     }
 
     pub fn memo_key(&self, rule: usize, pos: usize) -> (usize, usize, u64) {
+        
         (rule, pos, 0)
     }
 

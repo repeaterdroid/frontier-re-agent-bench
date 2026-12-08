@@ -22,6 +22,7 @@ impl<'a> ParserState<'a> {
             }
             Expr::Rule(r) => self.eval_rule(*r, pos),
             Expr::Seq(items) => {
+                
                 let mut cur = pos;
                 let mut last_v = 0i64;
                 for it in items {
@@ -43,6 +44,7 @@ impl<'a> ParserState<'a> {
                 None
             }
             Expr::And(inner) => {
+                
                 if self.eval_expr(inner, pos).is_some() {
                     Some((pos, 0))
                 } else {
@@ -50,6 +52,7 @@ impl<'a> ParserState<'a> {
                 }
             }
             Expr::Not(inner) => {
+                
                 if self.eval_expr(inner, pos).is_none() {
                     Some((pos, 0))
                 } else {

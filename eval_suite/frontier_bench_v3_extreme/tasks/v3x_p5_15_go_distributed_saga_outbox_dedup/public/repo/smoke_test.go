@@ -21,3 +21,9 @@ func TestInOrderSingleWorkerSmoke(t *testing.T) {
 		t.Fatal("commit 2 failed")
 	}
 }
+
+func TestCoupledPipelineSmoke(t *testing.T) {
+	if rc := ExecutePipelineSmokeSuite(); rc != 0 {
+		t.Fatalf("pipeline smoke failed: %d", rc)
+	}
+}

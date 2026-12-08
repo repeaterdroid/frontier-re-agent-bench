@@ -10,6 +10,7 @@ bool vma_can_merge(const VmaSegment* left, const VmaSegment* right) {
     if (left->end_page != right->start_page) return false;
     if (left->prot != right->prot || left->flags != right->flags) return false;
     if (left->file_id != right->file_id) return false;
+    
     return true;
 }
 

@@ -119,6 +119,7 @@ void gc_collect_minor(GcHeap* h) {
         }
     }
 
+    
     gc_card_clear_all(h);
     h->minor_collections += 1;
 }

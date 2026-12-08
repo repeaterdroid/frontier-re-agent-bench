@@ -16,3 +16,9 @@ func TestBasicQuorumSmoke(t *testing.T) {
 		t.Fatalf("expected v1, got %q ok=%v", got, ok)
 	}
 }
+
+func TestCoupledPipelineSmoke(t *testing.T) {
+	if rc := ExecutePipelineSmokeSuite(); rc != 0 {
+		t.Fatalf("pipeline smoke failed: %d", rc)
+	}
+}

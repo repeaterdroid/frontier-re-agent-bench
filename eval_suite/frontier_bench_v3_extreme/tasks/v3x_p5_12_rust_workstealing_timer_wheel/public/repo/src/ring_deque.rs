@@ -14,6 +14,7 @@ impl<T: Clone> RingDeque<T> {
         let old_cap = self.buf.len();
         let new_cap = old_cap * 2;
         let mut new_buf = vec![None; new_cap];
+        
         for i in 0..old_cap {
             new_buf[i] = self.buf[i].take();
         }

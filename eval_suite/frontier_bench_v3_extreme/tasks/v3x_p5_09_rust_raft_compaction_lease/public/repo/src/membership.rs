@@ -12,6 +12,7 @@ impl MembershipConfig {
                 hits * 2 > voters.len()
             }
             MembershipConfig::Joint { old_voters, new_voters } => {
+                
                 let union_v: BTreeSet<u32> = old_voters.union(new_voters).copied().collect();
                 if union_v.is_empty() {
                     return false;

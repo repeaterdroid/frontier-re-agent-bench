@@ -52,6 +52,7 @@ bool buddy_free(BuddyAlloc* b, int frame, int order) {
             break;
         }
         b->free_map[cur][buddy] = 0;
+        
         cur += 1;
     }
     b->free_map[cur][frame] = 1;

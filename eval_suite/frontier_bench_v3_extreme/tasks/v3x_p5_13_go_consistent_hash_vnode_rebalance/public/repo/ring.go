@@ -48,6 +48,7 @@ func (c *Cluster) RemoveNode(nodeID string) {
 		}
 		delete(c.Nodes, nodeID)
 	}
+	
 	for i := 0; i < len(c.Ring); i++ {
 		if c.Ring[i].NodeID == nodeID {
 			c.Ring = append(c.Ring[0:i], c.Ring[i+1:]...)

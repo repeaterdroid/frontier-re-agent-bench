@@ -65,6 +65,7 @@ impl SchedulerRuntime {
     fn reclaim_slot(&mut self, slot_idx: usize) {
         if self.slots[slot_idx].occupied {
             self.slots[slot_idx].occupied = false;
+            
             self.free_slots.push(slot_idx);
         }
     }
@@ -76,6 +77,7 @@ impl SchedulerRuntime {
         if !self.slots[root.slot].occupied || self.slots[root.slot].generation != root.generation {
             return 0;
         }
+        
         let mut count = 0usize;
         if !self.slots[root.slot].cancelled && !self.slots[root.slot].completed {
             self.slots[root.slot].cancelled = true;

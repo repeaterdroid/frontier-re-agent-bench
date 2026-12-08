@@ -5,6 +5,7 @@ import "sort"
 func (c *Cluster) ActiveWeightSum() int {
 	sum := 0
 	for _, n := range c.Nodes {
+		
 		sum += n.Weight
 	}
 	return sum
@@ -19,6 +20,7 @@ func (c *Cluster) NodeCapacity(nodeID string) int {
 	if wSum <= 0 {
 		return 0
 	}
+	
 	num := c.TotalAssigned * c.LoadFactorNum * n.Weight
 	den := c.LoadFactorDen * wSum
 	return num / den

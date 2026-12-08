@@ -49,6 +49,7 @@ func (e *BuildEngine) resolveNode(name string, stack map[string]bool) (string, e
 
 	baseKey := ComputeActionKey(r.Cmd, r.Env, staticMap)
 	if rec, ok := e.ActionCache[baseKey]; ok {
+		
 		e.CacheHits++
 		return rec.OutputContent, nil
 	}

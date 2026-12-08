@@ -21,6 +21,7 @@ impl ReplicaDoc {
             if referenced_anchors.contains(&n.id) {
                 return true;
             }
+            
             !vc_leq(&n.insert_vc, causal_stability)
         });
         before - self.nodes.len()

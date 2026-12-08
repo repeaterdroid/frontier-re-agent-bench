@@ -2,7 +2,6 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
-
 @dataclass
 class BitemporalRow:
     entity_id: str
@@ -11,7 +10,6 @@ class BitemporalRow:
     valid_end: int     # exclusive (valid_start < valid_end)
     tx_start: int      # inclusive
     tx_end: int | None = None  # exclusive (None = currently open)
-
 
 @dataclass
 class EventFact:

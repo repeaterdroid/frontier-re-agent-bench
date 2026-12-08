@@ -52,6 +52,7 @@ void LsmEngine::compact_level(int level) {
             continue; // strictly shadowed by a newer version already <= oldest_snap
         }
         saw_below_oldest_for_key = true;
+        
         if (rec.kind == RecKind::DEL) {
             continue;
         }

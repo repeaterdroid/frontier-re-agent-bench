@@ -2,7 +2,6 @@
 from __future__ import annotations
 from .ast_nodes import BinOp, Coalesce, Col, Const, Expr, IsNull, NotInSubquery
 
-
 def referenced_tables(expr: Expr | None) -> set[str]:
     if expr is None:
         return set()
@@ -21,14 +20,12 @@ def referenced_tables(expr: Expr | None) -> set[str]:
         return referenced_tables(expr.probe)
     return set()
 
-
 def flatten_and(expr: Expr | None) -> list[Expr]:
     if expr is None:
         return []
     if isinstance(expr, BinOp) and expr.op == "AND":
         return flatten_and(expr.left) + flatten_and(expr.right)
     return [expr]
-
 
 def combine_and(preds: list[Expr]) -> Expr | None:
     if not preds:
@@ -37,7 +34,6 @@ def combine_and(preds: list[Expr]) -> Expr | None:
     for nxt in preds[1:]:
         cur = BinOp("AND", cur, nxt)
     return cur
-
 
 def plan_filter_pushdown(
     where_pred: Expr | None,

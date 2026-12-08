@@ -119,6 +119,7 @@ bool kv_checkpoint(KvStore* s) {
 void kv_simulate_crash_recover(KvStore* s, const WalRecord* saved_wal, int saved_wal_len, uint64_t saved_ckpt_lsn) {
     kv_init(s);
     s->ckpt_lsn = saved_ckpt_lsn;
+    
     for (int i = 0; i < saved_wal_len; ++i) {
         const WalRecord* r = &saved_wal[i];
         s->wal[s->wal_len++] = *r;

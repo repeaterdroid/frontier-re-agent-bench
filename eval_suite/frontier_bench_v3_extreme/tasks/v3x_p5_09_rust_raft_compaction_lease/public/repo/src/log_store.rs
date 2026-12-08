@@ -22,6 +22,7 @@ impl CompactedLog {
         if index == 0 {
             return Some(0);
         }
+        
         if index <= self.snapshot_index {
             return None;
         }
@@ -56,6 +57,7 @@ impl CompactedLog {
             Some(t) if t == prev_term => {}
             _ => return false,
         }
+        
         let cut = (prev_index - self.snapshot_index) as usize;
         self.entries.truncate(cut);
         for e in incoming {

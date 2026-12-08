@@ -1,7 +1,0 @@
-{
-  "verify_type": "python_blob_decoder",
-  "input_mode": "bytes",
-  "solution_file": "solution.py",
-  "entry_func": "unpack_ota",
-  "float_tol": 0.0
-}

@@ -1,5 +1,0 @@
-{
-  "verify_type": "exact_json",
-  "solution_file": "decoded_signals.json",
-  "float_tol": 0.001
-}

@@ -30,6 +30,7 @@ func (b *RelayBroker) PollReadyBatch(partition int, maxItems int) []*OutboxMsg {
 		return nil
 	}
 	var batch []*OutboxMsg
+	
 	for _, m := range b.QueueByPart[partition] {
 		if m.Delivered {
 			continue

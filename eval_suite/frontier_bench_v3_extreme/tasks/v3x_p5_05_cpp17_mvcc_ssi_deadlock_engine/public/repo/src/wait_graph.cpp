@@ -29,6 +29,7 @@ void MvccEngine::release_all_tx_locks_and_edges(uint64_t tx_id) {
         else ++it;
     }
     wait_for_.erase(tx_id);
+    
 }
 
 } // namespace mvcc

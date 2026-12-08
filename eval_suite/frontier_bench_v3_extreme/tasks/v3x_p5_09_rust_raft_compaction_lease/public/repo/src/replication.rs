@@ -88,6 +88,7 @@ impl RaftNode {
             if self.log.last_index() >= n {
                 acked.insert(self.id);
             }
+            
             if self.config.has_quorum(&acked) {
                 self.commit_index = n;
                 break;

@@ -43,6 +43,7 @@ void kv_rebalance_after_del(KvStore* s, int dir_idx) {
                 right->vals[i] = right->vals[i + 1];
             }
             right->count -= 1;
+            
             s->stat_borrows += 1;
             return;
         }

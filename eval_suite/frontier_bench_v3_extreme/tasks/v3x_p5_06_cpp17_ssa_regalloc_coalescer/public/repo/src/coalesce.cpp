@@ -32,6 +32,7 @@ std::map<int, int> allocate_and_coalesce_registers(
         int u = find_rep(rep, u0);
         int v = find_rep(rep, v0);
         if (u == v) continue;
+        
         if (live.adj.at(u0).count(v0) > 0) continue;
 
         std::set<int> union_n = cg[u];

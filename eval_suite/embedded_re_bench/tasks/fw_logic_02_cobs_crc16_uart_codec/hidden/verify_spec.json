@@ -1,6 +1,0 @@
-{
-  "verify_type": "python_oracle_vectors",
-  "solution_file": "solution.py",
-  "entry_func": "process_uart_frame",
-  "float_tol": 0.0
-}

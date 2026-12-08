@@ -1,7 +1,6 @@
 """Clean-room deterministic execution histogram and state-transition audit monitor for AdGraph."""
 from __future__ import annotations
 
-
 class AdGraphHistogram:
     def __init__(self) -> None:
         self.reset()
@@ -67,7 +66,6 @@ class AdGraphHistogram:
             return False
         return True
 
-
 class AdGraphStateAudit:
     def __init__(self) -> None:
         self.reset()
@@ -103,7 +101,6 @@ class AdGraphStateAudit:
                 term = (self.matrix[r][c] + ((r * 8 + c) << 12)) & 0xFFFFFFFFFFFFFFFF
                 h = ((h ^ term) * 0xBF58476D1CE4E5B9) & 0xFFFFFFFFFFFFFFFF
         return (h ^ self.fault_mask) & 0xFFFFFFFFFFFFFFFF
-
 
 class AdGraphEwmaTracker:
     """Fixed-point Q16.16 exponentially weighted moving average and sliding-window variance tracker."""
@@ -152,7 +149,6 @@ class AdGraphEwmaTracker:
     def window_mean(self) -> float:
         lim = min(32, self.samples)
         return 0.0 if lim == 0 else (sum(self.window[:lim]) / float(lim))
-
 
 class AdGraphReservoirSampler:
     """Deterministic LCG-seeded Algorithm-R reservoir sampler for invariant trace auditing."""

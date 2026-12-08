@@ -2,7 +2,6 @@
 from __future__ import annotations
 from .cnf import Clause
 
-
 class WatchEngine:
     def __init__(self, num_vars: int) -> None:
         self.num_vars = num_vars

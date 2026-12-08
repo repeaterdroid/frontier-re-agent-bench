@@ -39,6 +39,7 @@ impl HierarchicalWheel {
         let mut out = self.drain_expired_at_now();
         while self.now < target_tick {
             self.now += 1;
+            
             out.extend(self.drain_expired_at_now());
             if (self.now & 15) == 0 {
                 let slot1 = ((self.now >> 4) & 15) as usize;

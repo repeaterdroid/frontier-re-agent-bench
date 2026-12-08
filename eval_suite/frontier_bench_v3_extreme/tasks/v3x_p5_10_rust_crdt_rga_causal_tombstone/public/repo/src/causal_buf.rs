@@ -4,6 +4,7 @@ impl ReplicaDoc {
     pub fn is_causally_ready(&self, sender: u32, op_vc: &VClock) -> bool {
         let local_s = self.vclock.get(&sender).copied().unwrap_or(0);
         let op_s = op_vc.get(&sender).copied().unwrap_or(0);
+        
         op_s == local_s + 1
     }
 

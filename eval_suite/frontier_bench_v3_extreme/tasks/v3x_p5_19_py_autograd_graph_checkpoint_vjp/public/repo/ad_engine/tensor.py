@@ -8,7 +8,6 @@ from .telemetry import AdHistogram, AdStateAudit
 _AD_HIST = AdHistogram()
 _AD_AUDIT = AdStateAudit()
 
-
 class Tensor:
     def __init__(
         self,

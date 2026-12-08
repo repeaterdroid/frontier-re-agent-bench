@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import Any, Callable
 from .ast_nodes import CorrelatedAggQuery, Expr
 
-
 def compute_decorrelated_agg_map(
     q: CorrelatedAggQuery,
     outer_rows: list[dict[str, Any]],

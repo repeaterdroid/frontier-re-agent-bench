@@ -52,6 +52,7 @@ uint64_t LsmEngine::max_covering_range_tombstone_seq(const std::string& key, uin
     uint64_t best = 0;
     auto check_vec = [&](const std::vector<RangeTombstone>& vec) {
         for (const auto& rt : vec) {
+            
             if (rt.start_key <= key && key <= rt.end_key) {
                 if (rt.seq > best) best = rt.seq;
             }

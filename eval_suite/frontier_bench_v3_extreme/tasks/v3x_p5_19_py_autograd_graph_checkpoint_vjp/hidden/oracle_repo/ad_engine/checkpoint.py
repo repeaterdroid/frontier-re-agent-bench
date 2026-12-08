@@ -4,7 +4,6 @@ from typing import Callable
 from .tensor import Tensor
 from .backward import grad
 
-
 def checkpoint(fn: Callable[..., Tensor], *inputs: Tensor) -> Tensor:
     any_req = any(inp.requires_grad for inp in inputs)
     detached_fwd = [inp.detach(requires_grad=False) for inp in inputs]

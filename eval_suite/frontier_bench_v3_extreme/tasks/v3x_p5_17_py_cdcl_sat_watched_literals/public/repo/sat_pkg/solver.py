@@ -6,7 +6,6 @@ from .conflict_1uip import analyze_1uip_conflict
 from .clause_db import ClauseDatabase
 from .telemetry import SatHistogram, SatStateAudit
 
-
 class CdclSolver:
     def __init__(self, formula: CnfFormula, max_learned_before_reduce: int = 8) -> None:
         self.formula = formula

@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .tensor import Tensor
 
-
 def unbroadcast_tensor(g: "Tensor", target_shape: tuple[int, ...]) -> "Tensor":
     if g.shape == target_shape:
         return g

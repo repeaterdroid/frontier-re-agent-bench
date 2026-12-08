@@ -1,0 +1,478 @@
+use crate::batch_cursor::PipeStampedOp;
+use crate::sys_config::{epoch16_diff, PipeSysConfig};
+
+pub struct PipeQuotaLimiter {
+    pub tokens_avail: u32,
+    pub burst_cap: u32,
+    pub refill_rate: u32,
+    pub last_epoch16: u16,
+    pub admitted_ops: u32,
+    pub throttled_ops: u32,
+    pub shard_credits: [u32; 8],
+}
+
+impl PipeQuotaLimiter {
+    pub fn new(cfg: &PipeSysConfig) -> Self {
+        let burst = if cfg.quota_burst > 0 { cfg.quota_burst } else { 64 };
+        Self {
+            tokens_avail: burst,
+            burst_cap: burst,
+            refill_rate: if cfg.quota_refill_per_epoch > 0 { cfg.quota_refill_per_epoch } else { 4 },
+            last_epoch16: cfg.initial_epoch16,
+            admitted_ops: 0,
+            throttled_ops: 0,
+            shard_credits: [burst; 8],
+        }
+    }
+
+    pub fn admit(&mut self, op: &PipeStampedOp, cost: u32) -> bool {
+        let ediff = epoch16_diff(op.op_epoch16, self.last_epoch16);
+        if ediff > 0 {
+            let add = (ediff as u32).saturating_mul(self.refill_rate);
+            self.tokens_avail = self.tokens_avail.saturating_add(add).min(self.burst_cap);
+            for sc in &mut self.shard_credits {
+                *sc = sc.saturating_add(add).min(self.burst_cap);
+            }
+            self.last_epoch16 = op.op_epoch16;
+        }
+        let shard = (op.logical_key as usize) & 7;
+        let need = if cost > 0 { cost } else { 1 };
+        if self.tokens_avail < need || self.shard_credits[shard] < need {
+            self.throttled_ops += 1;
+            return false;
+        }
+        self.tokens_avail -= need;
+        self.shard_credits[shard] -= need;
+        self.admitted_ops += 1;
+        true
+    }
+}
+
+pub fn p5_12_qta_diag_lane_0(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0x9E3779B9u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0xC2B2AE35u32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0xC2B2AE35u32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_0(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0x9E3779B9u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0xC2B2AE35u32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_1(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0x24234424u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0xEA879964u32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0xEA879964u32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_1(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0x24234424u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0xEA879964u32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_2(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0xAA0F0E8Fu32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x125C8493u32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x125C8493u32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_2(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0xAA0F0E8Fu32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x125C8493u32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_3(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0x2FFAD8FAu32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x3A316FC2u32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x3A316FC2u32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_3(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0x2FFAD8FAu32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x3A316FC2u32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_4(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0xB5E6A365u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x62065AF1u32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x62065AF1u32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_4(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0xB5E6A365u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x62065AF1u32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_5(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0x3BD26DD0u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x89DB4620u32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x89DB4620u32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_5(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0x3BD26DD0u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x89DB4620u32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_6(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0xC1BE383Bu32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0xB1B0314Fu32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0xB1B0314Fu32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_6(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0xC1BE383Bu32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0xB1B0314Fu32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_7(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0x47AA02A6u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0xD9851C7Eu32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0xD9851C7Eu32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_7(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0x47AA02A6u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0xD9851C7Eu32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_8(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0xCD95CD11u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x015A07ADu32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x015A07ADu32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_8(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0xCD95CD11u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x015A07ADu32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_9(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0x5381977Cu32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x292EF2DCu32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x292EF2DCu32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_9(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0x5381977Cu32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x292EF2DCu32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
+
+pub fn p5_12_qta_diag_lane_10(samples: &[u64], epoch_hint: u32) -> u64 {
+    let mut acc: u64 = ((0xA24B_AED4u32 as u64) << 32) ^ (0xD96D61E7u32 as u64) ^ (epoch_hint as u64);
+    if samples.is_empty() {
+        acc ^= 0x5103DE0Bu32 as u64;
+        acc = acc.rotate_left(13);
+        return acc.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    }
+    for (i, &smp) in samples.iter().enumerate() {
+        let mut v = smp ^ ((i as u64).wrapping_mul(0x5103DE0Bu32 as u64));
+        v ^= v >> 29;
+        v = v.wrapping_mul(0x94D0_49BB_1331_11EB);
+        acc ^= v.wrapping_add(acc.rotate_left(7));
+        if (i & 3) == 3 {
+            acc = (acc ^ (acc >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+        }
+    }
+    acc ^ (acc >> 32)
+}
+
+pub fn p5_12_qta_window_fold_10(epochs: &[u16], anchor_epoch: u16) -> u32 {
+    if epochs.is_empty() {
+        return (anchor_epoch as u32) ^ 0xD96D61E7u32;
+    }
+    let mut ahead: u32 = 0;
+    let mut behind: u32 = 0;
+    let mut fold: u32 = 0x5103DE0Bu32 ^ (anchor_epoch as u32);
+    for &ep in epochs {
+        let delta = ep.wrapping_sub(anchor_epoch) as i16;
+        if delta >= 0 {
+            ahead += 1;
+            fold = fold.rotate_left(5) ^ ((delta as u16) as u32);
+        } else {
+            behind += 1;
+            fold = fold.rotate_left(3).wrapping_add(((-delta) as u16) as u32);
+        }
+    }
+    fold ^ (ahead << 16) ^ behind
+}
