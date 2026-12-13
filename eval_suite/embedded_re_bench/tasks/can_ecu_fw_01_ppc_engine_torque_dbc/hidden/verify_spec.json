@@ -1,5 +1,0 @@
-{
-  "verify_type": "cantools_dbc_verify",
-  "solution_file": "vehicle.dbc",
-  "float_tol": 0.0001
-}
