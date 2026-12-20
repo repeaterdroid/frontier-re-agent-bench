@@ -1,0 +1,1 @@
+clang -x cl -cl-std=CL1.2 -nogpulib -O2 --target=r600-unknown-unknown -mcpu=cypress -c /work/solution.cl -o /work/cand.o

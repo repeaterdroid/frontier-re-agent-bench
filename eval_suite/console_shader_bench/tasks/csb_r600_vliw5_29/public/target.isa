@@ -1,0 +1,93 @@
+.section	.AMDGPU.config,"",@progbits
+    .long	166100
+    .long	7
+    .long	165900
+    .long	0
+    .long	166120
+    .long	0
+sh_entry:
+    ALU 2, @16, KC0[CB0:0-32], KC1[]
+    TEX 0 @8
+    ALU 0, @19, KC0[], KC1[]
+    TEX 2 @10
+    ALU 65, @20, KC0[CB0:0-32], KC1[]
+    MEM_RAT_CACHELESS STORE_RAW T0.XYZW, T2.X, 1
+    CF_END
+    PAD
+    VTX_READ_64 T1.XY, T0.X, 0, #1
+    VTX_READ_128 T3.XYZW, T0.X, 32, #1
+    VTX_READ_128 T0.XYZW, T0.X, 16, #1
+    VTX_READ_32 T2.X, T2.X, 8, #1
+    MULLO_INT * T0.X, KC0[4].Y, literal.x,
+    48(6.726233e-44), 0(0.000000e+00)
+    ADD_INT * T0.X, KC0[2].Y, PS,
+    MOV * T2.X, T0.X,
+    MUL_IEEE * T1.W, T1.Y, T1.Y,
+    MULADD_IEEE * T1.W, T1.X, T1.X, PV.W,
+    MULADD_IEEE * T1.W, T2.X, T2.X, PV.W,
+    ADD * T1.W, PV.W, literal.x,
+    841731191(1.000000e-08), 0(0.000000e+00)
+    RECIPSQRT_IEEE * T1.Z, PV.W,
+    RECIP_IEEE * T1.Z, PS,
+    RECIP_IEEE * T1.Z, PS,
+    MUL_IEEE * T1.W, T1.Y, PS,
+    MUL_IEEE   T1.W, T0.Z, PV.W,
+    MUL_IEEE * T2.W, T1.X, T1.Z,
+    MULADD_IEEE   T1.W, T0.Y, PS, PV.W,
+    MUL_IEEE * T2.W, T2.X, T1.Z,
+    MULADD_IEEE * T0.W, T0.W, PS, PV.W,
+    MUL_IEEE   T0.W, PV.W, literal.x,
+    MAX_DX10 * T1.W, |T3.W|, 0.0,
+    1065548889(1.023326e+00), 0(0.000000e+00)
+    MULADD_IEEE * T0.W, T0.X, literal.x, PV.W,
+    1063444422(8.862270e-01), 0(0.000000e+00)
+    MAX_DX10   T0.W, PV.W, 0.0,
+    MIN_DX10 * T1.W, T1.W, 1.0,
+    MUL_IEEE   T0.W, PV.W, PS,
+    MAX_DX10 * T1.W, KC0[3].Y, literal.x,
+    1045220557(2.000000e-01), 0(0.000000e+00)
+    MOV   T2.W, |T3.X|,
+    MUL_IEEE * T0.W, PS, PV.W,
+    MULADD_IEEE   T0.Z, PV.W, PS, literal.x,
+    MOV   T1.W, |T3.Y|,
+    MOV * T2.W, |T3.Z|,
+    -1149037969(-4.000000e-03), 0(0.000000e+00)
+    MULADD_IEEE   T1.Z, PS, T0.W, literal.x,
+    MULADD_IEEE   T1.W, PV.W, T0.W, literal.x,
+    MAX_DX10 * T2.W, PV.Z, 0.0,
+    -1149037969(-4.000000e-03), 0(0.000000e+00)
+    MUL_IEEE   T0.Z, PS, literal.x,
+    MAX_DX10   T1.W, PV.W, 0.0,
+    MAX_DX10 * T3.W, PV.Z, 0.0,
+    1086744166(6.200000e+00), 0(0.000000e+00)
+    MUL_IEEE   T1.Z, PS, literal.x,
+    MUL_IEEE   T4.W, PV.W, literal.x,
+    ADD * T5.W, PV.Z, literal.y,
+    1086744166(6.200000e+00), 1071225242(1.700000e+00)
+    MULADD_IEEE   T0.Y, T2.W, PS, literal.x,
+    ADD   T0.Z, T0.Z, 0.5,
+    ADD   T5.W, PV.W, literal.y,
+    ADD * T6.W, PV.Z, literal.y,
+    1031127695(6.000000e-02), 1071225242(1.700000e+00)
+    MULADD_IEEE   T1.X, T3.W, PS, literal.x,
+    MULADD_IEEE   T1.Y, T1.W, PV.W, literal.x, BS:VEC_120/SCL_212
+    ADD * T2.Z, T4.W, 0.5,  BS:VEC_201
+    1031127695(6.000000e-02), 0(0.000000e+00)
+    MUL_IEEE   T2.W, T2.W, T0.Z,
+    RECIP_IEEE * T0.X, T0.Y,
+    MUL_IEEE   T0.X, PV.W, PS,
+    LSHL   T2.Y, KC0[4].Y, literal.x,
+    ADD   T0.Z, T1.Z, 0.5,
+    MUL_IEEE   T1.W, T1.W, T2.Z,
+    RECIP_IEEE * T0.Y, T1.Y,
+    4(5.605194e-45), 0(0.000000e+00)
+    MUL_IEEE   T0.Y, PV.W, PS,
+    MUL_IEEE   T0.Z, T3.W, PV.Z,
+    ADD_INT   T1.W, KC0[2].Z, PV.Y,
+    RECIP_IEEE * T1.X, T1.X,
+    LSHR   T2.X, PV.W, literal.x,
+    MUL_IEEE * T0.Z, PV.Z, PS,
+    2(2.802597e-45), 0(0.000000e+00)
+.section	.AMDGPU.csdata,"",@progbits
+    .long	500
+.section	".note.GNU-stack","",@progbits

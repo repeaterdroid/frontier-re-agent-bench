@@ -1,0 +1,6 @@
+{
+  "verify_type": "python_vectors",
+  "solution_file": "solution.py",
+  "entry_func": "compute_torque",
+  "float_tol": 0.0
+}

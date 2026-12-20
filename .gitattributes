@@ -16,3 +16,7 @@
 *.jar binary
 *.luac binary
 *.gdc binary
+*.agc binary
+*.orbshdr binary
+*.xpu binary
+*.xvu binary

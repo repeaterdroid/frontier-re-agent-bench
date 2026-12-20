@@ -1,0 +1,178 @@
+.section	.AMDGPU.config,"",@progbits
+    .long	166100
+    .long	10
+    .long	165900
+    .long	0
+    .long	166120
+    .long	0
+sh_entry:
+    ALU 2, @18, KC0[CB0:0-32], KC1[]
+    TEX 3 @8
+    ALU 37, @21, KC0[CB0:0-32], KC1[]
+    TEX 0 @16
+    ALU 112, @59, KC0[CB0:0-32], KC1[]
+    MEM_RAT_CACHELESS STORE_RAW T2.XYZW, T0.X, 1
+    CF_END
+    PAD
+    VTX_READ_128 T1.XYZW, T0.X, 32, #1
+    VTX_READ_128 T2.XYZW, T0.X, 16, #1
+    VTX_READ_128 T3.XYZW, T0.X, 0, #1
+    VTX_READ_128 T4.XYZW, T0.X, 48, #1
+    VTX_READ_128 T7.XYZW, T0.X, 80, #1
+    MULLO_INT * T0.X, KC0[4].Y, literal.x,
+    96(1.345247e-43), 0(0.000000e+00)
+    ADD_INT * T0.X, KC0[2].Y, PS,
+    MUL_IEEE * T0.W, T1.Y, T1.Y,
+    MULADD_IEEE * T0.W, T1.X, T1.X, PV.W,
+    MULADD_IEEE * T0.W, T1.Z, T1.Z, PV.W,
+    ADD   T0.W, PV.W, literal.x,
+    MUL_IEEE * T5.W, T4.Y, T4.Y,
+    841731191(1.000000e-08), 0(0.000000e+00)
+    MULADD_IEEE   T0.Z, T4.X, T4.X, PS,
+    MUL_IEEE   T5.W, T3.Y, T3.Y,
+    RECIPSQRT_IEEE * T0.Y, PV.W,
+    MULADD_IEEE   T5.Z, T3.X, T3.X, PV.W,
+    MULADD_IEEE   T0.W, T4.Z, T4.Z, PV.Z,
+    RECIP_IEEE * T0.Y, PS,
+    ADD   T0.Z, PV.W, literal.x,
+    MULADD_IEEE   T0.W, T3.Z, T3.Z, PV.Z,
+    RECIP_IEEE * T0.Y, PS,
+    841731191(1.000000e-08), 0(0.000000e+00)
+    ADD   T0.W, PV.W, literal.x,
+    RECIPSQRT_IEEE * T0.Z, PV.Z,
+    841731191(1.000000e-08), 0(0.000000e+00)
+    MOV   T5.X, |T3.W|,
+    MOV   T5.Y, |T4.W|,  BS:VEC_120/SCL_212
+    MOV   T5.Z, literal.x,
+    MUL_IEEE   T3.W, T2.Y, T2.Y,
+    RECIP_IEEE * T0.Z, PS,
+    1048576000(2.500000e-01), 0(0.000000e+00)
+    MULADD_IEEE   T6.Y, T2.X, T2.X, PV.W,
+    MULADD_IEEE   T6.Z, PV.Y, literal.x, PV.Z,
+    MULADD_IEEE   T3.W, PV.X, literal.x, PV.Z,
+    RECIPSQRT_IEEE * T0.W, T0.W,
+    1092616192(1.000000e+01), 0(0.000000e+00)
+    ADD   T6.Z, PV.Z, -PV.W,
+    MULADD_IEEE   T4.W, T2.Z, T2.Z, PV.Y,
+    RECIP_IEEE * T5.X, PV.W,
+    ADD   T5.Y, PV.W, literal.x,
+    MUL_IEEE   T6.Z, |PV.Z|, PS,
+    MAX_DX10   T4.W, KC0[3].Y, literal.y,
+    RECIP_IEEE * T0.W, T0.W,
+    841731191(1.000000e-08), 1073741824(2.000000e+00)
+    MIN_DX10   T4.W, T4.W, literal.x,
+    RECIP_IEEE * T0.X, T0.W,
+    1107296256(3.200000e+01), 0(0.000000e+00)
+    MUL_IEEE   T0.W, PV.W, T6.Z,
+    RECIPSQRT_IEEE * T5.Y, T5.Y,
+    MOV   T6.Y, |T2.W|,
+    MUL_IEEE   T6.Z, T6.Z, PV.W,
+    MAX_DX10   T0.W, |T7.Y|, 0.0,
+    RECIP_IEEE * T2.W, PS,
+    MAX_DX10   T6.X, |T7.Z|, 0.0,
+    MIN_DX10   T5.Y, PV.W, 1.0,
+    MULADD_IEEE   T6.Z, PV.Z, literal.x, 1.0,
+    MULADD_IEEE   T0.W, PV.Y, literal.y, T5.Z,
+    RECIP_IEEE * T2.W, PS,
+    1098907648(1.600000e+01), 1092616192(1.000000e+01)
+    MOV   T8.X, |T1.W|,
+    ADD   T6.Y, PV.W, -T3.W,
+    MUL_IEEE   T7.Z, T2.Y, PS,
+    MUL_IEEE   T0.W, T3.Y, T0.X,  BS:VEC_120/SCL_212
+    RECIP_IEEE * T0.Z, T0.Z,
+    MUL_IEEE   T9.X, T4.Y, PS,
+    MUL_IEEE   T1.Y, T1.Y, T0.Y,  BS:VEC_120/SCL_212
+    MUL_IEEE   T7.Z, PV.W, PV.Z,
+    MUL_IEEE   T1.W, T2.X, T2.W,
+    MUL_IEEE * T5.W, T3.X, T0.X,
+    MULADD_IEEE   T2.X, PS, PV.W, PV.Z,
+    MUL_IEEE   T2.Y, T2.Z, T2.W,
+    MUL_IEEE   T2.Z, T3.Z, T0.X,  BS:VEC_102/SCL_221
+    MUL_IEEE   T1.W, T0.W, PV.Y,
+    MUL_IEEE * T2.W, T1.X, T0.Y,
+    MULADD_IEEE   T0.X, T5.W, PS, PV.W,
+    MUL_IEEE   T0.Y, T1.Z, T0.Y,
+    MULADD_IEEE   T1.Z, PV.Z, PV.Y, PV.X,
+    MUL_IEEE   T0.W, T0.W, T9.X,  BS:VEC_102/SCL_221
+    MUL_IEEE * T1.W, T4.X, T0.Z,
+    MULADD_IEEE   T1.X, T5.W, PS, PV.W,
+    MUL_IEEE   T1.Y, T4.Z, T0.Z,
+    MAX_DX10   T0.Z, PV.Z, 0.0,
+    MULADD_IEEE   T0.W, T2.Z, PV.Y, PV.X, BS:VEC_201
+    MUL_IEEE * T1.W, |T6.Y|, T5.X,
+    MUL_IEEE   T0.X, T4.W, PS,
+    MAX_DX10   T0.Y, PV.W, 0.0,
+    MIN_DX10   T0.Z, PV.Z, 1.0,
+    MULADD_IEEE   T0.W, T2.Z, PV.Y, PV.X,
+    MULADD_IEEE * T2.W, T8.X, literal.x, T5.Z, BS:VEC_021/SCL_122
+    1092616192(1.000000e+01), 0(0.000000e+00)
+    ADD   T1.X, PS, -T3.W,
+    MAX_DX10   T1.Y, PV.W, 0.0,
+    MUL_IEEE   T0.Z, PV.Z, PV.Z,
+    MIN_DX10   T0.W, PV.Y, 1.0,
+    MUL_IEEE * T1.W, T1.W, PV.X,
+    MULADD_IEEE   T0.X, PS, literal.x, 1.0,
+    MUL_IEEE   T0.Y, PV.W, PV.W,
+    MUL_IEEE   T1.Z, PV.Z, PV.Z,
+    MIN_DX10   T0.W, PV.Y, 1.0,
+    MUL_IEEE * T1.W, |PV.X|, T5.X,
+    1098907648(1.600000e+01), 0(0.000000e+00)
+    MUL_IEEE   T1.X, T4.W, PS,
+    MUL_IEEE   T1.Y, PV.W, PV.W,
+    MAX_DX10   T2.Z, KC0[3].W, literal.x,
+    MUL_IEEE   T0.W, T0.Z, PV.Z,
+    MUL_IEEE * T2.W, PV.Y, PV.Y,
+    1051931443(3.500000e-01), 0(0.000000e+00)
+    MUL_IEEE   T2.X, T0.Y, PS,
+    MUL_IEEE   T2.Y, T0.Z, PV.W,
+    MIN_DX10   T0.Z, PV.Z, literal.x,
+    MUL_IEEE   T0.W, PV.Y, PV.Y,
+    MUL_IEEE * T1.W, T1.W, PV.X,
+    1063675494(9.000000e-01), 0(0.000000e+00)
+    MULADD_IEEE   T1.X, PS, literal.x, 1.0,
+    MUL_IEEE   T3.Y, T1.Y, PV.W,
+    MUL_IEEE   T1.Z, PV.Z, PV.Y,
+    MUL_IEEE   T0.W, T0.Y, PV.X,  BS:VEC_120/SCL_212
+    RECIP_IEEE * T0.X, T0.X,
+    1098907648(1.600000e+01), 0(0.000000e+00)
+    MUL_IEEE   T2.X, T0.Z, PV.W,
+    MUL_IEEE   T0.Y, PS, PV.Z,
+    MUL_IEEE   T1.Z, T1.Y, PV.Y,
+    MAX_DX10   T1.W, |T7.X|, 0.0,
+    RECIP_IEEE * T1.X, PV.X,
+    MIN_DX10   T3.X, PV.W, 1.0,
+    MUL_IEEE   T1.Y, T0.Z, PV.Z,
+    ADD   T0.Z, PV.Y, 1.0,
+    MUL_IEEE   T1.W, PS, PV.X,
+    RECIP_IEEE * T2.X, T6.Z,
+    MAX_DX10   T4.X, |T7.W|, 0.0,
+    ADD   T3.Y, PV.Z, PV.W,
+    MUL_IEEE   T0.Z, PS, PV.Y,
+    MULADD_IEEE   T2.W, T5.Y, T0.Y, PV.X,
+    MIN_DX10 * T3.W, T6.X, 1.0,
+    MULADD_IEEE   T0.Y, PS, T1.W, PV.W,
+    ADD   T2.Z, PV.Y, PV.Z,
+    MIN_DX10   T1.W, PV.X, 1.0,
+    MAX_DX10 * T2.W, KC0[4].X, 0.0,
+    MULADD_IEEE   T1.Y, -T2.Y, T0.X, 1.0,
+    MIN_DX10   T3.Z, PS, 1.0,
+    MULADD_IEEE   T1.W, PV.W, T0.Z, PV.Y,
+    RECIP_IEEE * T0.X, PV.Z,
+    MUL_IEEE   T2.Y, PV.W, PS,
+    ADD   T0.Z, -PV.Z, 1.0,
+    ADD   T1.W, PV.Y, 0.0,
+    MULADD_IEEE * T0.W, -T0.W, T1.X, 1.0,
+    LSHL   T0.Y, KC0[4].Y, literal.x,
+    ADD   T4.Z, PV.W, PS,
+    MULADD_IEEE   T0.W, -T1.Z, T2.X, 1.0,
+    MULADD_IEEE * T1.W, T3.Z, PV.Y, PV.Z,
+    4(5.605194e-45), 0(0.000000e+00)
+    MUL_IEEE   T2.X, T2.Y, PS,
+    ADD   T0.W, PV.Z, PV.W,
+    ADD_INT * T1.W, KC0[2].Z, PV.Y,
+    LSHR   T0.X, PS, literal.x,
+    MUL_IEEE * T2.W, PV.W, literal.y,
+    2(2.802597e-45), 1051372203(3.333333e-01)
+.section	.AMDGPU.csdata,"",@progbits
+    .long	500
+.section	".note.GNU-stack","",@progbits

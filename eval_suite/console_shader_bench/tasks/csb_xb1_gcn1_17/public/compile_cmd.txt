@@ -1,0 +1,1 @@
+clang -x cl -cl-std=CL2.0 -nogpulib -O2 --target=amdgcn-amd-mesa3d -mcpu=tahiti -c /work/solution.cl -o /work/cand.o

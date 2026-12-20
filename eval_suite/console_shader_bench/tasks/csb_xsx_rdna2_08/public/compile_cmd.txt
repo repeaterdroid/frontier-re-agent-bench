@@ -1,0 +1,1 @@
+clang -x cl -cl-std=CL2.0 -nogpulib -O2 --target=amdgcn-amd-amdhsa -mcpu=gfx1030 -c /work/solution.cl -o /work/cand.o
